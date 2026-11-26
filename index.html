@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfólio profissional de Silas de Paula Cesario — Tecnologia, Software e Inteligência Artificial.">
+<title>Silas de Paula | Portfólio</title>
+
+<style>
+:root {
+  --bg: #080b12;
+  --card: #111827;
+  --blue: #60a5fa;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --border: #243247;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8,11,18,.95);
+  border-bottom: 1px solid var(--border);
+}
+
+nav {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: var(--blue);
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--blue);
+}
+
+.hero {
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  padding: 80px 8%;
+  background: radial-gradient(
+    ellipse at 85% 40%,
+    #142e55,
+    transparent 60%
+  );
+}
+
+.hero-text {
+  max-width: 650px;
+  animation: appear 1s ease;
+}
+
+.tag {
+  color: var(--blue);
+  font-size: 13px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: clamp(38px, 6vw, 70px);
+  line-height: 1.1;
+  margin: 20px 0;
+}
+
+.highlight {
+  color: var(--blue);
+}
+
+.hero h2 {
+  font-size: 23px;
+  color: var(--blue);
+  margin-bottom: 20px;
+}
+
+p {
+  color: var(--muted);
+}
+
+.profile {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--blue);
+  box-shadow: 0 0 60px #2563eb55;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 8px;
+  background: #2563eb;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--blue);
+}
+
+section {
+  max-width: 1200px;
+  margin: auto;
+  padding: 75px 6%;
+}
+
+.section-title {
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 55px;
+  height: 3px;
+  background: var(--blue);
+  margin-top: 10px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(230px, 1fr)
+  );
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: .3s;
+}
+
+.card:hover {
+  border-color: var(--blue);
+  transform: translateY(-5px);
+}
+
+.card h3 {
+  margin: 12px 0;
+}
+
+.card img {
+  width: 48px;
+  height: 48px;
+}
+
+.card-symbol {
+  font-size: 30px;
+  color: var(--blue);
+}
+
+.timeline {
+  border-left: 2px solid var(--blue);
+  padding-left: 25px;
+}
+
+.timeline-item {
+  margin-bottom: 35px;
+}
+
+.timeline-item span {
+  color: var(--blue);
+  font-size: 14px;
+}
+
+.badge {
+  display: inline-block;
+  color: var(--blue);
+  background: #172b48;
+  border-radius: 20px;
+  padding: 5px 13px;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.contact {
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 45px 20px;
+}
+
+.contact .buttons {
+  justify-content: center;
+}
+
+footer {
+  text-align: center;
+  border-top: 1px solid var(--border);
+  padding: 30px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width: 768px) {
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .profile {
+    width: 180px;
+    height: 180px;
+  }
+
+  .buttons {
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  nav ul {
+    justify-content: center;
+    gap: 12px;
+    font-size: 13px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <a class="logo" href="#">SP.DEV</a>
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#tecnologias">Tecnologias</a></li>
+      <li><a href="#experiencia">Experiência</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+<div class="hero">
+  <div class="hero-text">
+    <span class="tag">PORTFÓLIO PROFISSIONAL</span>
+
+    <h1>Silas de Paula
+      <span class="highlight">Cesario.</span>
+    </h1>
+
+    <h2 id="area">Suporte de TI | Help Desk</h2>
+
+    <p>
+      Construindo conhecimento, desenvolvendo
+      soluções e evoluindo através da tecnologia.
+      Interesse em desenvolvimento de software
+      e Inteligência Artificial.
+    </p>
+
+    <div class="buttons">
+      <a class="btn" href="#projetos">
+        Meus projetos
+      </a>
+
+      <a class="btn btn-outline" href="#contato">
+        Entre em contato
+      </a>
+    </div>
+  </div>
+
+  <img class="profile"
+    src="https://github.com/silasdepaula002-design.png"
+    alt="Foto profissional de Silas de Paula Cesario">
+</div>
+
+<section id="sobre">
+  <h2 class="section-title">Sobre mim</h2>
+
+  <p>
+    Sou apaixonado por tecnologia, programação
+    e inovação. Possuo formação iniciada em
+    Análise e Desenvolvimento de Sistemas pela
+    Universidade Cidade de São Paulo (UNICID).
+  </p>
+
+  <br>
+
+  <p>
+    Tenho conhecimentos fundamentais em hardware,
+    sistemas operacionais, lógica de programação,
+    Python, Java e Inteligência Artificial.
+    Busco minha primeira oportunidade na área de
+    tecnologia, aplicando meus conhecimentos e
+    desenvolvendo novas competências.
+  </p>
+</section>
+
+<section id="tecnologias">
+  <h2 class="section-title">
+    Tecnologias e conhecimentos
+  </h2>
+
+  <div class="grid">
+
+    <article class="card">
+      <img src="https://skillicons.dev/icons?i=python"
+        alt="Python">
+      <h3>Python</h3>
+      <p>Fundamentos de programação e desenvolvimento de projetos.</p>
+    </article>
+
+    <article class="card">
+      <img src="https://skillicons.dev/icons?i=java"
+        alt="Java">
+      <h3>Java</h3>
+      <p>Conhecimentos introdutórios em programação.</p>
+    </article>
+
+    <article class="card">
+      <img src="https://skillicons.dev/icons?i=windows"
+        alt="Windows">
+      <h3>Windows</h3>
+      <p>Fundamentos de sistemas operacionais e suporte técnico.</p>
+    </article>
+
+    <article class="card">
+      <img src="https://skillicons.dev/icons?i=github"
+        alt="GitHub">
+      <h3>GitHub</h3>
+      <p>Organização, publicação e documentação de projetos.</p>
+    </article>
+
+    <article class="card">
+      <span class="card-symbol">&lt;/&gt;</span>
+      <h3>Hardware e Help Desk</h3>
+      <p>Componentes de computadores e fundamentos de resolução de problemas.</p>
+    </article>
+
+    <article class="card">
+      <span class="card-symbol">AI</span>
+      <h3>Inteligência Artificial</h3>
+      <p>Fundamentos de IA e objetivo de especialização profissional.</p>
+    </article>
+
+  </div>
+</section>
+
+<section id="formacao">
+  <h2 class="section-title">Formação acadêmica</h2>
+
+  <div class="card">
+    <span class="badge">Ensino Superior</span>
+    <h3>Análise e Desenvolvimento de Sistemas</h3>
+    <p>Universidade Cidade de São Paulo — UNICID</p>
+    <p>Graduação iniciada, temporariamente trancada.</p>
+  </div>
+</section>
+
+<section id="experiencia">
+  <h2 class="section-title">
+    Experiência profissional
+  </h2>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <span>Dezembro de 2022 — Setembro de 2026</span>
+      <h3>Outback Steakhouse</h3>
+      <strong>Bartender</strong>
+      <p>
+        Atendimento ao cliente, resolução de
+        problemas, organização de processos,
+        comunicação e trabalho em equipe.
+      </p>
+    </div>
+
+    <div class="timeline-item">
+      <span>Abril de 2022 — Dezembro de 2022</span>
+      <h3>McDonald's</h3>
+      <strong>Atendente</strong>
+      <p>
+        Atendimento ao público, atividades
+        operacionais, organização e cumprimento
+        de procedimentos internos.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section id="projetos">
+  <h2 class="section-title">Meus projetos</h2>
+
+  <div class="grid">
+
+    <article class="card">
+      <span class="badge">Projeto atual</span>
+      <h3>Portfólio profissional</h3>
+      <p>
+        Site responsivo desenvolvido com HTML,
+        CSS e JavaScript, com publicação pelo
+        GitHub Pages.
+      </p>
+      <div class="buttons">
+        <a class="btn btn-outline"
+          href="https://github.com/silasdepaula002-design/silasdepaula002-design.github.io">
+          Código-fonte
+        </a>
+      </div>
+    </article>
+
+    <article class="card">
+      <span class="badge">Planejado</span>
+      <h3>Sistema financeiro em Python</h3>
+      <p>
+        Projeto de aprendizado para controle
+        de receitas, despesas e saldo.
+      </p>
+    </article>
+
+    <article class="card">
+      <span class="badge">Planejado</span>
+      <h3>Ferramenta de suporte técnico</h3>
+      <p>
+        Projeto voltado à documentação e
+        resolução de problemas de informática.
+      </p>
+    </article>
+
+  </div>
+</section>
+
+<section id="contato">
+  <div class="contact">
+    <span class="tag">VAMOS NOS CONECTAR</span>
+    <h2>Entre em contato</h2>
+
+    <p>
+      Interesse em oportunidades profissionais,
+      aprendizado e novos projetos em tecnologia.
+    </p>
+
+    <div class="buttons">
+
+      <a class="btn"
+        href="https://www.linkedin.com/in/silas-de-paula-381232220/">
+        LinkedIn
+      </a>
+
+      <a class="btn btn-outline"
+        href="https://github.com/silasdepaula002-design">
+        GitHub
+      </a>
+
+      <a class="btn btn-outline"
+        href="mailto:silasdepaula002@gmail.com">
+        E-mail
+      </a>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>
+    © <span id="year"></span> Silas de Paula Cesario.
+  </p>
+  <p>Tecnologia, dedicação e evolução constante.</p>
+</footer>
+
+<script>
+const areas = [
+  "Suporte de TI | Help Desk",
+  "Desenvolvimento de Software",
+  "Python | Java",
+  "Inteligência Artificial"
+];
+
+let index = 0;
+
+if (!window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches) {
+  setInterval(() => {
+    index = (index + 1) % areas.length;
+    document.getElementById("area").textContent =
+      areas[index];
+  }, 3000);
+}
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
