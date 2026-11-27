@@ -300,6 +300,37 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+/* Layout da secao de projetos */
+#projetos {
+    scroll-margin-top: 100px;
+}
+
+#projetos .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+#projetos .card {
+    padding: 24px;
+    min-width: 0;
+}
+
+#projetos .card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+/* Adaptacao para celulares */
+@media (max-width: 768px) {
+    #projetos .grid {
+        grid-template-columns: 1fr;
+    }
+}
 </style>
 </head>
 
